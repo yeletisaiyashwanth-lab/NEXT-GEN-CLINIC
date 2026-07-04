@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>NextGen Clinic Services</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+
+body{
+font-family:'Segoe UI',Arial,sans-serif;
+background:linear-gradient(135deg,#eef2f7,#dbe7f4);
+margin:0;
+}
+
+header{
+background:linear-gradient(90deg,#1453a3,#2d7dd2);
+color:white;
+padding:25px;
+text-align:center;
+font-size:30px;
+font-weight:600;
+}
+
+.main-layout{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+width:420px;
+}
+
+label{
+font-weight:600;
+margin-top:12px;
+display:block;
+}
+
+select,input{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:8px;
+border:1px solid #d0d6e0;
+}
+
+.slots{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:15px;
+}
+
+.slot{
+padding:10px 16px;
+border-radius:22px;
+border:1px solid #ccc;
+cursor:pointer;
+background:white;
+}
+
+.slot:hover{
+background:#e8f1ff;
+border-color:#2d7dd2;
+}
+
+.slot.booked{
+background:#eee;
+color:#aaa;
+cursor:not-allowed;
+border:none;
+}
+
+.slot.selected{
+background:#2d7dd2;
+color:white;
+border:none;
+}
+
+button{
+margin-top:18px;
+width:100%;
+padding:12px;
+background:linear-gradient(90deg,#1453a3,#2d7dd2);
+border:none;
+color:white;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+}
+
+.reviews-column{
+width:230px;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.review-card{
+background:white;
+padding:18px;
+border-radius:12px;
+box-shadow:0 6px 16px rgba(0,0,0,0.08);
+}
+
+.review-card h4{
+margin:0;
+color:#1453a3;
+}
+
+.rating{
+color:#f5b50a;
+margin:4px 0;
+}
+
+.chat-icon{
+position:fixed;
+cursor:pointer;
+bottom:25px;
+right:25px;
+width:70px;
+height:70px;
+background:#1453a3;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+color:white;
+cursor:pointer;
+box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+
+.chat-container{
+position:fixed;
+bottom:110px;
+right:25px;
+width:360px;
+height:450px;
+background:white;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+display:none; /* Ensure it is hidden by default */
+flex-direction:column;
+overflow:hidden;
+}
+
+.chat-header{
+background:#1453a3;
+color:white;
+padding:12px;
+text-align:center;
+font-weight:600;
+}
+
+.chat-messages{
+flex:1;
+overflow-y:auto;
+padding:12px;
+display:flex;
+flex-direction:column;
+gap:8px;
+}
+
+.bot-msg{
+background:#eef4ff;
+padding:10px 14px;
+border-radius:12px;
+max-width:75%;
+}
+
+.user-msg{
+background:#2d7dd2;
+color:white;
+padding:10px 14px;
+border-radius:12px;
+align-self:flex-end;
+max-width:75%;
+}
+
+.chat-input{
+display:flex;
+padding:8px;
+border-top:1px solid #ddd;
+background:white;
+gap:6px;
+}
+
+.chat-input input{
+flex:0.9;
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+.chat-input button{
+flex:0.1;
+padding:6px 10px;
+background:#1453a3;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:13px;
+}
+
+@media(max-width:1000px){
+
+.main-layout{
+flex-direction:column;
+align-items:center;
+}
+
+.reviews-column{
+flex-direction:row;
+width:90%;
+justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>NextGen Clinic Services</header>
+
+<div class="main-layout">
+
+<div class="reviews-column">
+
+<div class="review-card">
+<h4>Sarah Williams</h4>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>Booking an appointment was extremely smooth and fast.</p>
+</div>
+
+<div class="review-card">
+<h4>Michael Brown</h4>
+<div class="rating">⭐⭐⭐⭐</div>
+<p>Doctors listed here are very professional and helpful.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Book Appointment</h3>
+
+<label>Hospital</label>
+<select id="hospital">
+    <option value="" disabled selected>Select Hospital</option>
+</select>
+
+<label>Specialist</label>
+<select id="specialist">
+    <option value="" disabled selected>Select Specialist</option>
+</select>
+
+<label>Doctor</label>
+<select id="doctor">
+    <option value="" disabled selected>Select Doctor</option>
+</select>
+
+
+<label>Date</label>
+<input type="date" id="date">
+
+<label>Slots</label>
+<div id="slots" class="slots"></div>
+
+<input id="patient" placeholder="Patient name">
+
+<input id="phone" placeholder="Phone number">
+
+<input id="email" placeholder="Email address">
+
+<button id="bookBtn">Book Appointment</button>
+
+</div>
+
+<div class="reviews-column">
+
+<div class="review-card">
+<h4>Emily Clark</h4>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>The interface is simple and booking confirmation is instant.</p>
+</div>
+
+<div class="review-card">
+<h4>David Wilson</h4>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<p>Great platform for finding doctors and scheduling visits.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="chat-icon" id="chatIcon">🤖</div>
+
+<div class="chat-container" id="chatBox">
+
+<div class="chat-header">
+NextGen Assistant
+</div>
+
+<div class="chat-messages" id="messages">
+<div class="bot-msg">👋 Hello! How can I help you today?</div>
+</div>
+
+<div class="chat-input">
+<input id="chatInput" placeholder="Describe your symptoms or ask about doctors...">
+<button onclick="sendChat()">Send</button>
+</div>
+
+</div>
+
+<script>
+
+let selectedSlot=""
+
+$(document).ready(function(){
+
+fetch("/get_hospitals")
+.then(r => r.json())
+.then(data => {
+    $("#hospital").html('<option value="" disabled selected>Select Hospital</option>'); // Add default option
+    data.forEach(h => {
+        $("#hospital").append(`<option value="${h}">${h}</option>`);
+    });
+});
+})
+
+$("#hospital").change(function(){
+
+let hospital=$(this).val()
+
+fetch(`/get_specialists?hospital=${hospital}`)
+.then(r=>r.json())
+.then(data=>{
+
+$("#specialist").html('<option value="" disabled selected>Select Specialist</option>')
+
+data.forEach(s=>{
+$("#specialist").append(`<option value="${s}">${s}</option>`)
+})
+
+})
+
+})
+
+$("#specialist").change(function(){
+
+let hospital=$("#hospital").val()
+let specialist=$(this).val()
+
+fetch(`/get_doctors?hospital=${hospital}&specialist=${specialist}`)
+.then(r=>r.json())
+.then(data=>{
+
+$("#doctor").html('<option value="" disabled selected>Select Doctor</option>')
+
+data.forEach(d=>{
+$("#doctor").append(`<option value="${d}">${d}</option>`)
+})
+
+})
+
+})
+
+$("#date").change(function(){
+
+let doctor=$("#doctor").val()
+let date=$(this).val()
+
+fetch(`/get_slots?doctor=${doctor}&date=${date}`)
+.then(r=>r.json())
+.then(data=>{
+
+$("#slots").html("")
+
+data.forEach(slot=>{
+
+if(slot.Status=="booked"){
+$("#slots").append(`<div class="slot booked">${slot.Slot}</div>`)
+}else{
+$("#slots").append(`<div class="slot">${slot.Slot}</div>`)
+}
+
+})
+
+})
+
+})
+
+$(document).on("click",".slot:not(.booked)",function(){
+
+$(".slot").removeClass("selected")
+
+$(this).addClass("selected")
+
+selectedSlot=$(this).text()
+
+})
+
+$("#bookBtn").click(function(){
+
+let patient=$("#patient").val()
+let phone=$("#phone").val()
+let email=$("#email").val()
+let doctor=$("#doctor").val()
+
+fetch("/book",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+patient:patient,
+phone:phone,
+email:email,
+doctor:doctor,
+slot:selectedSlot
+})
+})
+.then(r=>r.json())
+.then(data=>{
+alert(data.message)
+})
+
+})
+
+$("#chatIcon").click(function(){
+$("#chatBox").toggle()
+})
+
+function sendChat(){
+
+let input=document.getElementById("chatInput")
+
+let msg=input.value.trim()
+
+if(msg==="") return
+
+input.value=""
+
+document.getElementById("messages").innerHTML+=
+`<div class="user-msg">${msg}</div>`
+
+fetch("/chatbot",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:msg})
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("messages").innerHTML+=
+`<div class="bot-msg">${data.response}</div>`
+
+let chat=document.getElementById("messages")
+chat.scrollTop=chat.scrollHeight
+
+})
+
+}
+document.getElementById("chatInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault(); // prevents form submit / newline
+        sendChat();
+    }
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+Doctor,Date,Slot,Status
+Dr. Suresh Reddy,2026-03-13,10:30 AM,available
+Dr. Suresh Reddy,2026-03-13,10:45 AM,available
+Dr. Suresh Reddy,2026-03-13,11:30 AM,available
+Dr. Suresh Reddy,2026-03-13,11:45 AM,available
+Dr. Suresh Reddy,2026-03-13,12:00 PM,available
+Dr. Suresh Reddy,2026-03-13,12:15 PM,booked
+Dr. Suresh Reddy,2026-03-13,12:30 PM,available
+Dr. Suresh Reddy,2026-03-13,12:45 PM,available
+Dr. Suresh Reddy,2026-03-13,1:00 PM,available
+Dr. Suresh Reddy,2026-03-13,1:15 PM,available
+Dr. raju,2026-03-13,10:00 AM,available
+Dr. raju,2026-03-13,10:30 AM,booked
+Dr. raju,2026-03-13,11:00 AM,available
+Dr. ravi kumar,2026-03-16,10:30 AM,available
+Dr. ravi kumar,2026-03-16,10:45 AM,available
+Dr. ravi kumar,2026-03-16,11:30 AM,booked
+Dr. ravi kumar,2026-03-16,11:45 AM,booked
+Dr. ravi kumar,2026-03-16,12:00 PM,available
+Dr. ravi kumar,2026-03-16,12:15 PM,booked
+Dr. ravi kumar,2026-03-16,12:30 PM,available
+Dr. ravi kumar,2026-03-16,12:45 PM,available
+Dr. ravi kumar,2026-03-16,1:00 PM,booked
+Dr. ravi kumar,2026-03-16,1:15 PM,available

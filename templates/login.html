@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>NextGen Clinic Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1f3c88,#3a8dde);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:340px;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#1453a3;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0f3f7c;
+}
+
+.link{
+text-align:center;
+margin-top:10px;
+font-size:14px;
+}
+
+.link a{
+color:#1453a3;
+cursor:pointer;
+text-decoration:none;
+font-weight:bold;
+}
+
+#signup{
+display:none;
+}
+
+</style>
+
+<script>
+
+function showSignup(){
+document.getElementById("login").style.display="none";
+document.getElementById("signup").style.display="block";
+}
+
+function showLogin(){
+document.getElementById("signup").style.display="none";
+document.getElementById("login").style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LOGIN FORM -->
+
+<form id="login" class="box" method="POST" action="/login">
+
+<h2>NextGen Clinic Login</h2>
+
+<input name="username" placeholder="Username" required>
+
+<input name="password" type="password" placeholder="Password" required>
+
+<button>Login</button>
+
+{% if error %}
+    <p style="color:red; margin-top:10px; margin-left: 35px;">{{ error }}</p>
+{% endif %}
+<div class="link">
+Don't have an account? <a onclick="showSignup()">Create Account</a>
+</div>
+
+</form>
+
+
+<!-- SIGNUP FORM -->
+
+<form id="signup" class="box" method="POST" action="/signup">
+
+<h2>Create Account</h2>
+
+<label>Username</label>
+<input name="username" placeholder="Enter user name" required>
+
+<label>Email</label>
+<input type="email" name="email" placeholder="Enter email" required>
+
+<label>Phone Number</label>
+<input type="tel" name="phone" required>
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>Password</label>
+<input type="password" name="password" required>
+
+<label>Confirm Password</label>
+<input type="password" name="confirm_password" required>
+
+<button type="submit">Sign Up</button>
+
+<div class="link">
+Already have an account? <a onclick="showLogin()">Login</a>
+</div>
+
+</form>
+
+</div>
+
+</body>
+
+</html>
+    
